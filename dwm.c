@@ -2660,7 +2660,7 @@ spawn(const Arg *arg)
 	pid_t pid;
 
 	if (arg->v == dmenucmd) {
-		dmenumon[0] = '0' + selmon->num;
+		snprintf(dmenumon, sizeof(dmenumon), "%d", selmon->num);
 		selmon->tagset[selmon->seltags] &= ~scratchtag;
 	}
 	if ((pid = fork()) == -1) {
